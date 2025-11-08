@@ -13,8 +13,8 @@ public class HeaderTooLongException extends HeaderException {
                 headerName + " header is too long",
                 headerName,
                 invalidValue,
-                ErrorCodeConstants.TYPE_CODE,
-                ErrorCodeConstants.TYPE,
+                ErrorCodeConstants.TYPE_CODE_HEADER,
+                ErrorCodeConstants.TYPE_HEADER,
                 ErrorCodeConstants.SUBTYPE_CODE_TOO_LONG,
                 ErrorCodeConstants.SUBTYPE_TOO_LONG
         );

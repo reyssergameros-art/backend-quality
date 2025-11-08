@@ -16,4 +16,9 @@ public class PriorityServiceImplement extends OperationsImplement<Priority, Inte
     protected IGenericRepository<Priority, Integer> getRepo() {
         return repository;
     }
+
+    @Override
+    protected String getResourceType() {
+        return "Priority";
+    }
 }

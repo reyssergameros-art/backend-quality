@@ -1,7 +1,9 @@
 package com.quality.exception;
 
 import com.quality.exception.header.HeaderException;
+import com.quality.exception.resource.ResourceNotFoundException;
 import com.quality.exception.response.ErrorResponseBuilder;
+import com.quality.exception.response.ResourceErrorResponseBuilder;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.*;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -30,6 +32,19 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
     ) {
         com.quality.exception.response.ErrorResponse response = ErrorResponseBuilder.build(ex, request);
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    /**
+     * Generic handler for all ResourceNotFoundException types (404 errors).
+     * Applies Open/Closed Principle (OCP) - handles all resource not found exceptions polymorphically.
+     */
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<com.quality.exception.response.ErrorResponse> handleResourceNotFoundException(
+            ResourceNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        com.quality.exception.response.ErrorResponse response = ResourceErrorResponseBuilder.build(ex, request);
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(Exception.class)

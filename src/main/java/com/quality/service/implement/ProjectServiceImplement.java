@@ -16,4 +16,9 @@ public class ProjectServiceImplement extends OperationsImplement<Project, Intege
     protected IGenericRepository<Project, Integer> getRepo() {
         return repository;
     }
+
+    @Override
+    protected String getResourceType() {
+        return "Project";
+    }
 }

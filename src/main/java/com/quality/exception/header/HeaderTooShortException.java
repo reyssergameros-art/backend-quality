@@ -13,8 +13,8 @@ public class HeaderTooShortException extends HeaderException {
                 headerName + " header is too short",
                 headerName,
                 invalidValue,
-                ErrorCodeConstants.TYPE_CODE,
-                ErrorCodeConstants.TYPE,
+                ErrorCodeConstants.TYPE_CODE_HEADER,
+                ErrorCodeConstants.TYPE_HEADER,
                 ErrorCodeConstants.SUBTYPE_CODE_TOO_SHORT,
                 ErrorCodeConstants.SUBTYPE_TOO_SHORT
         );

@@ -16,4 +16,9 @@ public class StatusServiceImplement extends OperationsImplement<Status, Integer>
     protected IGenericRepository<Status, Integer> getRepo() {
         return repository;
     }
+
+    @Override
+    protected String getResourceType() {
+        return "Status";
+    }
 }

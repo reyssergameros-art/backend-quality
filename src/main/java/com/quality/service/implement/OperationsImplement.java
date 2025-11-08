@@ -1,14 +1,24 @@
 package com.quality.service.implement;
 
-import com.quality.exception.NewModelNotFoundException;
+import com.quality.exception.resource.ResourceNotFoundAfterOperationException;
+import com.quality.exception.resource.ResourceNotFoundByIdException;
 import com.quality.repository.IGenericRepository;
 import com.quality.service.IOperations;
 
 import java.util.List;
 
 public class OperationsImplement<T, ID> implements IOperations<T, ID> {
+    
     protected IGenericRepository<T, ID> getRepo() {
         return null;
+    }
+
+    /**
+     * Gets the resource type name for error messages.
+     * Override this in subclasses to provide specific resource names.
+     */
+    protected String getResourceType() {
+        return "Resource";
     }
 
     @Override
@@ -18,7 +28,8 @@ public class OperationsImplement<T, ID> implements IOperations<T, ID> {
 
     @Override
     public T update(T t, ID id) {
-        getRepo().findById(id).orElseThrow(() -> new NewModelNotFoundException("ID NOT FOUND " + id));
+        getRepo().findById(id).orElseThrow(() -> 
+            new ResourceNotFoundAfterOperationException(getResourceType(), id, "update"));
         return getRepo().save(t);
     }
 
@@ -29,12 +40,14 @@ public class OperationsImplement<T, ID> implements IOperations<T, ID> {
 
     @Override
     public T findById(ID id) {
-        return getRepo().findById(id).orElseThrow(() -> new NewModelNotFoundException("ID NOT FOUND " + id));
+        return getRepo().findById(id).orElseThrow(() -> 
+            new ResourceNotFoundByIdException(getResourceType(), id));
     }
 
     @Override
     public void delete(ID id) {
-        getRepo().findById(id).orElseThrow(() -> new NewModelNotFoundException("ID NOT FOUND " + id));
+        getRepo().findById(id).orElseThrow(() -> 
+            new ResourceNotFoundAfterOperationException(getResourceType(), id, "delete"));
         getRepo().deleteById(id);
     }
 }

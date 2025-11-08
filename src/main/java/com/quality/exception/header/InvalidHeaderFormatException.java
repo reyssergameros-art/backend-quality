@@ -13,8 +13,8 @@ public class InvalidHeaderFormatException extends HeaderException {
                 "Invalid " + headerName + " header; does not comply with the UUID format",
                 headerName,
                 invalidValue,
-                ErrorCodeConstants.TYPE_CODE,
-                ErrorCodeConstants.TYPE,
+                ErrorCodeConstants.TYPE_CODE_HEADER,
+                ErrorCodeConstants.TYPE_HEADER,
                 ErrorCodeConstants.SUBTYPE_CODE_INVALID_FORMAT,
                 ErrorCodeConstants.SUBTYPE_INVALID_FORMAT
         );

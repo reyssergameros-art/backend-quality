@@ -13,8 +13,8 @@ public class MissingHeaderException extends HeaderException {
                 "Missing " + headerName + " header",
                 headerName,
                 invalidValue != null ? invalidValue : "Header value is missing or null",
-                ErrorCodeConstants.TYPE_CODE,
-                ErrorCodeConstants.TYPE,
+                ErrorCodeConstants.TYPE_CODE_HEADER,
+                ErrorCodeConstants.TYPE_HEADER,
                 ErrorCodeConstants.SUBTYPE_CODE_MISSING,
                 ErrorCodeConstants.SUBTYPE_MISSING
         );
