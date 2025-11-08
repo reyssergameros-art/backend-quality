@@ -1,7 +1,9 @@
 package com.quality.exception;
 
+import com.quality.exception.header.HeaderException;
+import com.quality.exception.response.ErrorResponseBuilder;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.*;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -17,6 +19,19 @@ import java.util.stream.Collectors;
 @ControllerAdvice
 public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
 
+    /**
+     * Generic handler for all HeaderException types.
+     * Applies Open/Closed Principle (OCP) - handles all header exceptions polymorphically.
+     */
+    @ExceptionHandler(HeaderException.class)
+    public ResponseEntity<com.quality.exception.response.ErrorResponse> handleHeaderException(
+            HeaderException ex,
+            HttpServletRequest request
+    ) {
+        com.quality.exception.response.ErrorResponse response = ErrorResponseBuilder.build(ex, request);
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<CustomErrorResponse> handleAllException(ModelNotFoundException ex, WebRequest request) {
         CustomErrorResponse err = new CustomErrorResponse(LocalDateTime.now(), ex.getMessage(), request.getDescription(false));
@@ -24,8 +39,8 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(ModelNotFoundException.class)
-    public ErrorResponse handleModelNotFoundException(ModelNotFoundException ex, WebRequest req) {
-        return ErrorResponse.builder(ex, HttpStatus.NOT_FOUND, ex.getMessage())
+    public org.springframework.web.ErrorResponse handleModelNotFoundException(ModelNotFoundException ex, WebRequest req) {
+        return org.springframework.web.ErrorResponse.builder(ex, HttpStatus.NOT_FOUND, ex.getMessage())
                 .title("Model not found")
                 .type(URI.create(req.getContextPath()))
                 .property("test", "value-test")

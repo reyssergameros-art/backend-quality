@@ -1,4 +1,4 @@
-package com.quality.util;
+package com.quality.filter;
 
 import java.io.IOException;
 
@@ -15,14 +15,17 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+/**
+ * CORS Filter to allow cross-origin requests.
+ * Configured with highest precedence to run before other filters.
+ */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class CORS implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-        // TODO Auto-generated method stub
-
+        // Initialization logic if needed
     }
 
     @Override
@@ -34,21 +37,19 @@ public class CORS implements Filter {
         response.setHeader("Access-Control-Allow-Origin", "*");
         response.setHeader("Access-Control-Allow-Methods", "DELETE, GET, OPTIONS, PATCH, POST, PUT");
         response.setHeader("Access-Control-Max-Age", "3600");
-        response.setHeader("Access-Control-Allow-Headers", "x-requested-with, authorization, Content-Type, Authorization, credential, X-XSRF-TOKEN");
+        response.setHeader("Access-Control-Allow-Headers", 
+            "x-requested-with, authorization, Content-Type, Authorization, credential, X-XSRF-TOKEN, " +
+            "x-correlation-id, x-request-id, x-transaction-id");
 
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             response.setStatus(HttpServletResponse.SC_OK);
         } else {
             chain.doFilter(req, res);
         }
-        // chain.doFilter(req, res);
     }
 
     @Override
     public void destroy() {
-        // TODO Auto-generated method stub
-
+        // Cleanup logic if needed
     }
-
-
 }
