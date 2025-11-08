@@ -20,10 +20,7 @@ public class ErrorCodeConstants {
     public static final String SUBTYPE_CODE_TOO_LONG = "HDR-003";
     public static final String SUBTYPE_TOO_LONG = "header_length_too_long";
 
-    public static final String SUBTYPE_CODE_SPECIAL_CHARS = "HDR-004";
-    public static final String SUBTYPE_SPECIAL_CHARS = "header_character_violation";
-
-    public static final String SUBTYPE_CODE_INVALID_FORMAT = "HDR-005";
+    public static final String SUBTYPE_CODE_INVALID_FORMAT = "HDR-004";
     public static final String SUBTYPE_INVALID_FORMAT = "invalid_header_format";
 
     // Documentation base URL (Swagger/API Documentation)

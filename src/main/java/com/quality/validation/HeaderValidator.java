@@ -11,7 +11,6 @@ import java.util.regex.Pattern;
 public class HeaderValidator {
 
     private static final Pattern UUID_PATTERN = Pattern.compile(HeaderConstants.UUID_PATTERN);
-    private static final Pattern VALID_CHARS_PATTERN = Pattern.compile(HeaderConstants.VALID_CHARACTERS_PATTERN);
 
     private HeaderValidator() {
         // Private constructor to prevent instantiation
@@ -28,7 +27,6 @@ public class HeaderValidator {
     public static void validate(String headerName, String value) {
         validatePresence(headerName, value);
         validateLength(headerName, value);
-        validateCharacters(headerName, value);
         validateUUIDFormat(headerName, value);
     }
 
@@ -57,16 +55,9 @@ public class HeaderValidator {
     }
 
     /**
-     * Validates that the header contains only valid characters (hex digits and hyphens).
-     */
-    private static void validateCharacters(String headerName, String value) {
-        if (!VALID_CHARS_PATTERN.matcher(value).matches()) {
-            throw new HeaderSpecialCharactersException(headerName, value);
-        }
-    }
-
-    /**
      * Validates that the header complies with UUID format.
+     * This includes checking for valid hexadecimal characters, correct structure,
+     * and proper hyphen placement.
      */
     private static void validateUUIDFormat(String headerName, String value) {
         if (!UUID_PATTERN.matcher(value).matches()) {

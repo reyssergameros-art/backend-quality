@@ -21,7 +21,6 @@ public class HeaderConstants {
     // Validation parameters
     public static final int UUID_LENGTH = 36;
     public static final String UUID_PATTERN = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
-    public static final String VALID_CHARACTERS_PATTERN = "^[0-9a-fA-F-]+$";
 
     // Error messages
     public static final String CORRECT_FORMAT_MESSAGE = "The value should be a valid UUID with exactly 36 characters.";
