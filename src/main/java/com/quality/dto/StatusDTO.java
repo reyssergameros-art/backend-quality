@@ -17,11 +17,11 @@ public class StatusDTO {
 
     @NotNull
     @NotEmpty
-    @Size(min = 3)
+    @Size(min = 3, max = 70)
     private String name;
 
     @NotNull
     @NotEmpty
-    @Size(min = 3)
+    @Size(min = 3, max = 70)
     private String description;
 }

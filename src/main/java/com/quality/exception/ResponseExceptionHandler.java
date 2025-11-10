@@ -2,10 +2,14 @@ package com.quality.exception;
 
 import com.quality.exception.header.HeaderException;
 import com.quality.exception.resource.ResourceNotFoundException;
-import com.quality.exception.response.ErrorResponseBuilder;
-import com.quality.exception.response.ResourceErrorResponseBuilder;
+import com.quality.exception.response.*;
+import com.quality.exception.validation.DuplicateFieldException;
+import com.quality.validation.ErrorCodeConstants;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.*;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,8 +19,10 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import java.net.URI;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
-import java.util.Objects;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @ControllerAdvice
 public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
@@ -39,12 +45,58 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
      * Applies Open/Closed Principle (OCP) - handles all resource not found exceptions polymorphically.
      */
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<com.quality.exception.response.ErrorResponse> handleResourceNotFoundException(
+    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(
             ResourceNotFoundException ex,
             HttpServletRequest request
     ) {
-        com.quality.exception.response.ErrorResponse response = ResourceErrorResponseBuilder.build(ex, request);
+        ErrorResponse response = ResourceErrorResponseBuilder.build(ex, request);
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handler for DuplicateFieldException (RBV-005).
+     * Handles duplicate value errors with structured validation error response.
+     * Returns HTTP 409 CONFLICT.
+     */
+    @ExceptionHandler(DuplicateFieldException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateFieldException(
+            DuplicateFieldException ex,
+            HttpServletRequest request
+    ) {
+        String path = request.getRequestURI();
+        String method = request.getMethod();
+
+        // Build HATEOAS links
+        Map<String, ErrorLink> links = new HashMap<>();
+        links.put("self", ErrorLink.builder().href(path).method(method).build());
+        links.put("documentation", ErrorLink.builder().href(ErrorCodeConstants.DOCUMENTATION_BASE_URL + ex.getSubtypeCode()).build());
+
+        // Build error details info
+        ErrorDetailsValidationInfo detailsInfo = new ErrorDetailsValidationInfo(
+                ex.getFieldName(),
+                ex.getFieldValue(),
+                ex.getConstraint()
+        );
+
+        // Build complete error detail (same structure as headers and other validations)
+        ErrorDetailValidation errorDetail = ErrorDetailValidation.builder()
+                .timestamp(LocalDateTime.now())
+                .status(409)
+                .error("Conflict")
+                .message(String.format("Duplicate value '%s' detected for field '%s'", ex.getFieldValue(), ex.getFieldName()))
+                .typeCode(ex.getTypeCode())
+                .type(ErrorCodeConstants.TYPE_VALIDATION)
+                .subtypeCode(ex.getSubtypeCode())
+                .subtype(ErrorCodeConstants.SUBTYPE_DUPLICATE_VALUE)
+                .details(detailsInfo)
+                .path(path)
+                .documentationUrl(ErrorCodeConstants.DOCUMENTATION_BASE_URL + ex.getSubtypeCode())
+                ._links(links)
+                .build();
+
+        ErrorResponse response = new ErrorResponse(errorDetail);
+
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(Exception.class)
@@ -71,15 +123,110 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
 
 
     @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String msg = ex.getBindingResult().getAllErrors().stream().map(
-                e -> {
-                    assert e.getDefaultMessage() != null;
-                    return Objects.requireNonNull(e.getCode()).concat(":").concat(e.getDefaultMessage());
-                }
-        ).collect(Collectors.joining());
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request
+    ) {
+        // Process first field error to get details (similar to header error structure)
+        FieldError firstError = ex.getBindingResult().getFieldErrors().get(0);
+        String fieldName = firstError.getField();
+        Object invalidValue = firstError.getRejectedValue();
+        String errorCode = firstError.getCode();
+        
+        String subTypeCode;
+        String subTypeDescription;
+        String constraint;
+        String message;
 
-        CustomErrorResponse err = new CustomErrorResponse(LocalDateTime.now(), msg, request.getDescription(false));
-        return new ResponseEntity<>(err, HttpStatus.BAD_REQUEST);
+        // Map validation annotation to error codes
+        switch (errorCode != null ? errorCode : "") {
+            case "NotNull":
+                subTypeCode = ErrorCodeConstants.SUBTYPE_CODE_FIELD_REQUIRED;
+                subTypeDescription = ErrorCodeConstants.SUBTYPE_FIELD_REQUIRED;
+                constraint = "Field is required and cannot be null";
+                message = String.format("Field '%s' is required and cannot be null", fieldName);
+                break;
+            case "NotEmpty":
+                subTypeCode = ErrorCodeConstants.SUBTYPE_CODE_FIELD_EMPTY;
+                subTypeDescription = ErrorCodeConstants.SUBTYPE_FIELD_EMPTY;
+                constraint = "Field cannot be empty";
+                message = String.format("Field '%s' cannot be empty", fieldName);
+                break;
+            case "Size":
+                // Analyze the actual constraint violations to determine min or max
+                Object[] arguments = firstError.getArguments();
+                if (arguments != null && arguments.length >= 3) {
+                    // Spring Boot argument order: [0] = constraint annotation, [1] = max, [2] = min
+                    Integer maxValue = (Integer) arguments[1];
+                    Integer minValue = (Integer) arguments[2];
+                    String value = invalidValue != null ? invalidValue.toString() : "";
+                    int actualLength = value.length();
+                    
+                    if (actualLength < minValue) {
+                        // Too short
+                        subTypeCode = ErrorCodeConstants.SUBTYPE_CODE_LENGTH_TOO_SHORT;
+                        subTypeDescription = ErrorCodeConstants.SUBTYPE_LENGTH_TOO_SHORT;
+                        constraint = String.format("Minimum length is %d characters", minValue);
+                        message = String.format("Field '%s' length is below minimum (%d characters required)", fieldName, minValue);
+                    } else {
+                        // Too long
+                        subTypeCode = ErrorCodeConstants.SUBTYPE_CODE_LENGTH_TOO_LONG;
+                        subTypeDescription = ErrorCodeConstants.SUBTYPE_LENGTH_TOO_LONG;
+                        constraint = String.format("Maximum length is %d characters", maxValue);
+                        message = String.format("Field '%s' length exceeds maximum (%d characters allowed)", fieldName, maxValue);
+                    }
+                } else {
+                    // Fallback
+                    subTypeCode = "RBV-003";
+                    subTypeDescription = "field_length_invalid";
+                    constraint = firstError.getDefaultMessage();
+                    message = firstError.getDefaultMessage();
+                }
+                break;
+            default:
+                // Generic validation error
+                subTypeCode = "RBV-000";
+                subTypeDescription = "validation_error";
+                constraint = firstError.getDefaultMessage();
+                message = firstError.getDefaultMessage();
+                break;
+        }
+
+        // Build error detail in same structure as headers (single object, not array)
+        String requestUri = ((org.springframework.web.context.request.ServletWebRequest) request).getRequest().getRequestURI();
+        String requestMethod = ((org.springframework.web.context.request.ServletWebRequest) request).getRequest().getMethod();
+
+        Map<String, ErrorLink> links = new HashMap<>();
+        links.put("self", ErrorLink.builder().href(requestUri).method(requestMethod).build());
+        links.put("documentation", ErrorLink.builder().href(ErrorCodeConstants.DOCUMENTATION_BASE_URL + subTypeCode).build());
+
+        // Build error details info
+        ErrorDetailsValidationInfo detailsInfo = new ErrorDetailsValidationInfo(
+                fieldName,
+                invalidValue,
+                constraint
+        );
+
+        // Build complete error detail (same structure as header errors)
+        ErrorDetailValidation errorDetail = ErrorDetailValidation.builder()
+                .timestamp(LocalDateTime.now())
+                .status(400)
+                .error("Bad Request")
+                .message(message)
+                .typeCode(ErrorCodeConstants.TYPE_CODE_VALIDATION)
+                .type(ErrorCodeConstants.TYPE_VALIDATION)
+                .subtypeCode(subTypeCode)
+                .subtype(subTypeDescription)
+                .details(detailsInfo)
+                .path(requestUri)
+                .documentationUrl(ErrorCodeConstants.DOCUMENTATION_BASE_URL + subTypeCode)
+                ._links(links)
+                .build();
+
+        ErrorResponse response = new ErrorResponse(errorDetail);
+
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 }

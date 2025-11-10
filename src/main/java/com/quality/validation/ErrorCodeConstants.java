@@ -16,6 +16,10 @@ public class ErrorCodeConstants {
     public static final String TYPE_CODE_RESOURCE = "TYP-002";
     public static final String TYPE_RESOURCE = "resource_not_found";
 
+    // Request body validation errors
+    public static final String TYPE_CODE_VALIDATION = "TYP-003";
+    public static final String TYPE_VALIDATION = "request_body_validation_error";
+
     // ========== Header error subtypes (TYP-001) ==========
     
     public static final String SUBTYPE_CODE_MISSING = "HDR-001";
@@ -37,6 +41,23 @@ public class ErrorCodeConstants {
 
     public static final String SUBTYPE_CODE_NOT_FOUND_AFTER_OPERATION = "RNF-002";
     public static final String SUBTYPE_NOT_FOUND_AFTER_OPERATION = "resource_not_found_after_operation";
+
+    // ========== Request body validation subtypes (TYP-003) ==========
+    
+    public static final String SUBTYPE_CODE_FIELD_REQUIRED = "RBV-001";
+    public static final String SUBTYPE_FIELD_REQUIRED = "required_field_missing";
+
+    public static final String SUBTYPE_CODE_FIELD_EMPTY = "RBV-002";
+    public static final String SUBTYPE_FIELD_EMPTY = "field_value_empty";
+
+    public static final String SUBTYPE_CODE_LENGTH_TOO_SHORT = "RBV-003";
+    public static final String SUBTYPE_LENGTH_TOO_SHORT = "field_length_below_minimum";
+
+    public static final String SUBTYPE_CODE_LENGTH_TOO_LONG = "RBV-004";
+    public static final String SUBTYPE_LENGTH_TOO_LONG = "field_length_exceeds_maximum";
+
+    public static final String SUBTYPE_CODE_DUPLICATE_VALUE = "RBV-005";
+    public static final String SUBTYPE_DUPLICATE_VALUE = "duplicate_value_detected";
 
     // ========== Documentation URLs ==========
     
