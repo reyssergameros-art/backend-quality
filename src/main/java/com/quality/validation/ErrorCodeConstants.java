@@ -42,6 +42,9 @@ public class ErrorCodeConstants {
     public static final String SUBTYPE_CODE_NOT_FOUND_AFTER_OPERATION = "RNF-002";
     public static final String SUBTYPE_NOT_FOUND_AFTER_OPERATION = "resource_not_found_after_operation";
 
+    public static final String SUBTYPE_CODE_ENDPOINT_NOT_FOUND = "RNF-003";
+    public static final String SUBTYPE_ENDPOINT_NOT_FOUND = "endpoint_not_found";
+
     // ========== Request body validation subtypes (TYP-003) ==========
     
     public static final String SUBTYPE_CODE_FIELD_REQUIRED = "RBV-001";

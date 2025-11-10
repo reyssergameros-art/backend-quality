@@ -229,4 +229,55 @@ public class ResponseExceptionHandler extends ResponseEntityExceptionHandler {
 
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
+
+    /**
+     * Handler for NoHandlerFoundException (404 - endpoint not found).
+     * Triggered when a requested URL path doesn't match any controller mapping.
+     */
+    @Override
+    protected ResponseEntity<Object> handleNoHandlerFoundException(
+            org.springframework.web.servlet.NoHandlerFoundException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request
+    ) {
+        String requestUri = ((org.springframework.web.context.request.ServletWebRequest) request).getRequest().getRequestURI();
+        String requestMethod = ((org.springframework.web.context.request.ServletWebRequest) request).getRequest().getMethod();
+
+        // Build HATEOAS links
+        Map<String, ErrorLink> links = new HashMap<>();
+        links.put("self", ErrorLink.builder().href(requestUri).method(requestMethod).build());
+        links.put("documentation", ErrorLink.builder()
+                .href(ErrorCodeConstants.DOCUMENTATION_BASE_URL + ErrorCodeConstants.SUBTYPE_CODE_ENDPOINT_NOT_FOUND)
+                .build());
+        links.put("api-root", ErrorLink.builder().href("/").build());
+
+        // Build error details for endpoint not found
+        ErrorDetailsResourceInfo detailsInfo = ErrorDetailsResourceInfo.builder()
+                .resourceType("Endpoint")
+                .searchCriteria("URL path")
+                .searchValue(requestUri)
+                .suggestion("Verify the URL path is correct. Check available endpoints in the API documentation.")
+                .build();
+
+        // Build complete error detail (same structure as other errors)
+        ErrorDetailResource errorDetail = ErrorDetailResource.builder()
+                .timestamp(LocalDateTime.now())
+                .status(404)
+                .error("Not Found")
+                .message(String.format("No endpoint found for %s %s", requestMethod, requestUri))
+                .typeCode(ErrorCodeConstants.TYPE_CODE_RESOURCE)
+                .type(ErrorCodeConstants.TYPE_RESOURCE)
+                .subtypeCode(ErrorCodeConstants.SUBTYPE_CODE_ENDPOINT_NOT_FOUND)
+                .subtype(ErrorCodeConstants.SUBTYPE_ENDPOINT_NOT_FOUND)
+                .details(detailsInfo)
+                .path(requestUri)
+                .documentationUrl(ErrorCodeConstants.DOCUMENTATION_BASE_URL + ErrorCodeConstants.SUBTYPE_CODE_ENDPOINT_NOT_FOUND)
+                .links(links)
+                .build();
+
+        ErrorResponse response = new ErrorResponse(errorDetail);
+
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
 }
