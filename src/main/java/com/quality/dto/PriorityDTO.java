@@ -13,11 +13,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@Schema(description = "Priority data transfer object")
+@Schema(description = "Objeto de transferencia de datos de prioridad")
 public class PriorityDTO {
     
     @Schema(
-        description = "Unique identifier of the priority",
+        description = "Identificador único de la prioridad",
         example = "1",
         accessMode = Schema.AccessMode.READ_ONLY,
         nullable = true
@@ -28,8 +28,8 @@ public class PriorityDTO {
     @NotEmpty(message = "Name cannot be empty")
     @Size(min = 3, max = 70, message = "Name must be between 3 and 70 characters")
     @Schema(
-        description = "Name of the priority (unique, required)",
-        example = "High",
+        description = "Nombre de la prioridad (único, requerido)",
+        example = "Alta",
         required = true,
         minLength = 3,
         maxLength = 70,
@@ -41,8 +41,8 @@ public class PriorityDTO {
     @NotEmpty(message = "Description cannot be empty")
     @Size(min = 3, max = 70, message = "Description must be between 3 and 70 characters")
     @Schema(
-        description = "Description of the priority (required)",
-        example = "High priority tasks that require immediate attention",
+        description = "Descripción de la prioridad (requerido)",
+        example = "Tareas de alta prioridad que requieren atención inmediata",
         required = true,
         minLength = 3,
         maxLength = 70

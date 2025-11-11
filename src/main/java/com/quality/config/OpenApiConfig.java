@@ -42,7 +42,7 @@ public class OpenApiConfig {
      */
     private Info apiInfo() {
         return new Info()
-                .title("Backend Quality Management API")
+                .title("Gestionar Prioridades API")
                 .version("1.0.0")
                 .description(buildApiDescription())
                 .contact(new Contact()
@@ -55,10 +55,8 @@ public class OpenApiConfig {
      * Provides only high-level overview. All technical details are defined dynamically in components.
      */
     private String buildApiDescription() {
-        return "RESTful API for managing quality-related entities (Priorities, Projects, Status). " +
-               "All endpoints require standard headers: " +
-               String.join(", ", HeaderConstants.REQUIRED_HEADERS) + ". " +
-               "Comprehensive error handling with detailed error codes and HATEOAS links.";
+        return "API RESTful para la gestión de prioridades, proyectos y estados relacionados con calidad. " +
+               "Proporciona operaciones CRUD completas con manejo integral de errores y enlaces HATEOAS.";
     }
 
     /**
@@ -129,7 +127,7 @@ public class OpenApiConfig {
         schema400.set$ref("#/components/schemas/ErrorResponse");
         
         ApiResponse badRequestResponse = new ApiResponse()
-                .description("Bad Request - Invalid or missing headers, or request body validation errors")
+                .description("Solicitud Incorrecta - Encabezados inválidos o faltantes, o errores de validación del cuerpo de la solicitud")
                 .content(new Content()
                         .addMediaType("application/json", new MediaType()
                                 .schema(schema400)
@@ -142,7 +140,7 @@ public class OpenApiConfig {
         schema404.set$ref("#/components/schemas/ErrorResponse");
         
         ApiResponse notFoundResponse = new ApiResponse()
-                .description("Not Found - Requested resource or endpoint does not exist")
+                .description("No Encontrado - El recurso o endpoint solicitado no existe")
                 .content(new Content()
                         .addMediaType("application/json", new MediaType()
                                 .schema(schema404)
@@ -155,7 +153,7 @@ public class OpenApiConfig {
         schema409.set$ref("#/components/schemas/ErrorResponse");
         
         ApiResponse conflictResponse = new ApiResponse()
-                .description("Conflict - Duplicate value detected, resource already exists")
+                .description("Conflicto - Valor duplicado detectado, el recurso ya existe")
                 .content(new Content()
                         .addMediaType("application/json", new MediaType()
                                 .schema(schema409)
@@ -174,39 +172,39 @@ public class OpenApiConfig {
         
         // Header validation errors for different HTTP methods
         examples.put("headerValidationGETAll", new Example()
-                .summary("Missing Header (GET all)")
-                .description("Error when required header is missing in GET all request (TYP-001/HDR-001)")
+                .summary("Encabezado Faltante (GET todos)")
+                .description("Error cuando falta un encabezado requerido en la solicitud GET todos (TYP-001/HDR-001)")
                 .value(ErrorExampleBuilder.buildHeaderValidationError("GET", ExampleConstants.PRIORITIES_PATH, false)));
         
         examples.put("headerValidationGETById", new Example()
-                .summary("Missing Header (GET by ID)")
-                .description("Error when required header is missing in GET by ID request (TYP-001/HDR-001)")
+                .summary("Encabezado Faltante (GET por ID)")
+                .description("Error cuando falta un encabezado requerido en la solicitud GET por ID (TYP-001/HDR-001)")
                 .value(ErrorExampleBuilder.buildHeaderValidationError("GET", ExampleConstants.PRIORITIES_PATH, true)));
         
         examples.put("headerValidationPOST", new Example()
-                .summary("Missing Header (POST)")
-                .description("Error when required header is missing in POST request (TYP-001/HDR-001)")
+                .summary("Encabezado Faltante (POST)")
+                .description("Error cuando falta un encabezado requerido en la solicitud POST (TYP-001/HDR-001)")
                 .value(ErrorExampleBuilder.buildHeaderValidationError("POST", ExampleConstants.PRIORITIES_PATH, false)));
         
         examples.put("headerValidationPUT", new Example()
-                .summary("Missing Header (PUT)")
-                .description("Error when required header is missing in PUT request (TYP-001/HDR-001)")
+                .summary("Encabezado Faltante (PUT)")
+                .description("Error cuando falta un encabezado requerido en la solicitud PUT (TYP-001/HDR-001)")
                 .value(ErrorExampleBuilder.buildHeaderValidationError("PUT", ExampleConstants.PRIORITIES_PATH, true)));
         
         examples.put("headerValidationDELETE", new Example()
-                .summary("Missing Header (DELETE)")
-                .description("Error when required header is missing in DELETE request (TYP-001/HDR-001)")
+                .summary("Encabezado Faltante (DELETE)")
+                .description("Error cuando falta un encabezado requerido en la solicitud DELETE (TYP-001/HDR-001)")
                 .value(ErrorExampleBuilder.buildHeaderValidationError("DELETE", ExampleConstants.PRIORITIES_PATH, true)));
         
         // Request body validation errors
         examples.put("requestBodyValidationPOST", new Example()
-                .summary("Field Validation Error (POST)")
-                .description("Error when request body field fails validation in POST (TYP-003/RBV-003)")
+                .summary("Error de Validación de Campo (POST)")
+                .description("Error cuando un campo del cuerpo de la solicitud falla en la validación en POST (TYP-003/RBV-003)")
                 .value(ErrorExampleBuilder.buildRequestBodyValidationError("POST", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         examples.put("requestBodyValidationPUT", new Example()
-                .summary("Field Validation Error (PUT)")
-                .description("Error when request body field fails validation in PUT (TYP-003/RBV-003)")
+                .summary("Error de Validación de Campo (PUT)")
+                .description("Error cuando un campo del cuerpo de la solicitud falla en la validación en PUT (TYP-003/RBV-003)")
                 .value(ErrorExampleBuilder.buildRequestBodyValidationError("PUT", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         return examples;
@@ -222,30 +220,30 @@ public class OpenApiConfig {
         
         // GET by ID - Not Found
         examples.put("priorityNotFoundGET", new Example()
-                .summary("Priority Not Found (GET)")
-                .description("Error when priority with specified ID does not exist in GET request (TYP-002/RNF-001)")
+                .summary("Prioridad No Encontrada (GET)")
+                .description("Error cuando la prioridad con el ID especificado no existe en la solicitud GET (TYP-002/RNF-001)")
                 .value(ErrorExampleBuilder.buildNotFoundError("GET", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         examples.put("projectNotFoundGET", new Example()
-                .summary("Project Not Found (GET)")
-                .description("Error when project with specified ID does not exist in GET request (TYP-002/RNF-001)")
+                .summary("Proyecto No Encontrado (GET)")
+                .description("Error cuando el proyecto con el ID especificado no existe en la solicitud GET (TYP-002/RNF-001)")
                 .value(ErrorExampleBuilder.buildNotFoundError("GET", "Project", ExampleConstants.PROJECTS_PATH)));
         
         examples.put("statusNotFoundGET", new Example()
-                .summary("Status Not Found (GET)")
-                .description("Error when status with specified ID does not exist in GET request (TYP-002/RNF-001)")
+                .summary("Estado No Encontrado (GET)")
+                .description("Error cuando el estado con el ID especificado no existe en la solicitud GET (TYP-002/RNF-001)")
                 .value(ErrorExampleBuilder.buildNotFoundError("GET", "Status", ExampleConstants.STATUS_PATH)));
         
         // PUT - Not Found
         examples.put("priorityNotFoundPUT", new Example()
-                .summary("Priority Not Found (PUT)")
-                .description("Error when trying to update non-existent priority (TYP-002/RNF-001)")
+                .summary("Prioridad No Encontrada (PUT)")
+                .description("Error al intentar actualizar una prioridad inexistente (TYP-002/RNF-001)")
                 .value(ErrorExampleBuilder.buildNotFoundError("PUT", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         // DELETE - Not Found
         examples.put("priorityNotFoundDELETE", new Example()
-                .summary("Priority Not Found (DELETE)")
-                .description("Error when trying to delete non-existent priority (TYP-002/RNF-001)")
+                .summary("Prioridad No Encontrada (DELETE)")
+                .description("Error al intentar eliminar una prioridad inexistente (TYP-002/RNF-001)")
                 .value(ErrorExampleBuilder.buildNotFoundError("DELETE", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         return examples;
@@ -261,24 +259,24 @@ public class OpenApiConfig {
         
         // POST - Conflict
         examples.put("priorityDuplicatePOST", new Example()
-                .summary("Duplicate Priority Name (POST)")
-                .description("Error when trying to create priority with existing name (TYP-003/RBV-005)")
+                .summary("Nombre de Prioridad Duplicado (POST)")
+                .description("Error al intentar crear una prioridad con un nombre existente (TYP-003/RBV-005)")
                 .value(ErrorExampleBuilder.buildConflictError("POST", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         examples.put("projectDuplicatePOST", new Example()
-                .summary("Duplicate Project Name (POST)")
-                .description("Error when trying to create project with existing name (TYP-003/RBV-005)")
+                .summary("Nombre de Proyecto Duplicado (POST)")
+                .description("Error al intentar crear un proyecto con un nombre existente (TYP-003/RBV-005)")
                 .value(ErrorExampleBuilder.buildConflictError("POST", "Project", ExampleConstants.PROJECTS_PATH)));
         
         examples.put("statusDuplicatePOST", new Example()
-                .summary("Duplicate Status Name (POST)")
-                .description("Error when trying to create status with existing name (TYP-003/RBV-005)")
+                .summary("Nombre de Estado Duplicado (POST)")
+                .description("Error al intentar crear un estado con un nombre existente (TYP-003/RBV-005)")
                 .value(ErrorExampleBuilder.buildConflictError("POST", "Status", ExampleConstants.STATUS_PATH)));
         
         // PUT - Conflict
         examples.put("priorityDuplicatePUT", new Example()
-                .summary("Duplicate Priority Name (PUT)")
-                .description("Error when trying to update priority with existing name (TYP-003/RBV-005)")
+                .summary("Nombre de Prioridad Duplicado (PUT)")
+                .description("Error al intentar actualizar una prioridad con un nombre existente (TYP-003/RBV-005)")
                 .value(ErrorExampleBuilder.buildConflictError("PUT", "Priority", ExampleConstants.PRIORITIES_PATH)));
         
         return examples;

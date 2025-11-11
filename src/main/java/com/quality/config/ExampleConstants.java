@@ -61,8 +61,8 @@ public class ExampleConstants {
     public static final String PRIORITY_GET_EXAMPLE = 
         "{\n" +
         "  \"idPriority\": 1,\n" +
-        "  \"name\": \"High\",\n" +
-        "  \"description\": \"High priority tasks that require immediate attention\"\n" +
+        "  \"name\": \"Alta\",\n" +
+        "  \"description\": \"Tareas de alta prioridad que requieren atención inmediata\"\n" +
         "}";
 
     /**
@@ -71,8 +71,8 @@ public class ExampleConstants {
      */
     public static final String PRIORITY_POST_EXAMPLE = 
         "{\n" +
-        "  \"name\": \"High\",\n" +
-        "  \"description\": \"High priority tasks that require immediate attention\"\n" +
+        "  \"name\": \"Alta\",\n" +
+        "  \"description\": \"Tareas de alta prioridad que requieren atención inmediata\"\n" +
         "}";
 
     /**
@@ -82,18 +82,18 @@ public class ExampleConstants {
         "[\n" +
         "  {\n" +
         "    \"idPriority\": 1,\n" +
-        "    \"name\": \"High\",\n" +
-        "    \"description\": \"High priority tasks that require immediate attention\"\n" +
+        "    \"name\": \"Alta\",\n" +
+        "    \"description\": \"Tareas de alta prioridad que requieren atención inmediata\"\n" +
         "  },\n" +
         "  {\n" +
         "    \"idPriority\": 2,\n" +
-        "    \"name\": \"Medium\",\n" +
-        "    \"description\": \"Medium priority tasks for normal workflow\"\n" +
+        "    \"name\": \"Media\",\n" +
+        "    \"description\": \"Tareas de prioridad media para flujo de trabajo normal\"\n" +
         "  },\n" +
         "  {\n" +
         "    \"idPriority\": 3,\n" +
-        "    \"name\": \"Low\",\n" +
-        "    \"description\": \"Low priority tasks for future consideration\"\n" +
+        "    \"name\": \"Baja\",\n" +
+        "    \"description\": \"Tareas de baja prioridad para consideración futura\"\n" +
         "  }\n" +
         "]";
 
@@ -103,8 +103,8 @@ public class ExampleConstants {
     public static final String PROJECT_GET_EXAMPLE = 
         "{\n" +
         "  \"idProject\": 1,\n" +
-        "  \"name\": \"Quality Management System\",\n" +
-        "  \"description\": \"System for managing quality control processes\"\n" +
+        "  \"name\": \"Sistema de Gestión de Calidad\",\n" +
+        "  \"description\": \"Sistema para gestionar procesos de control de calidad\"\n" +
         "}";
 
     /**
@@ -112,8 +112,8 @@ public class ExampleConstants {
      */
     public static final String PROJECT_POST_EXAMPLE = 
         "{\n" +
-        "  \"name\": \"Quality Management System\",\n" +
-        "  \"description\": \"System for managing quality control processes\"\n" +
+        "  \"name\": \"Sistema de Gestión de Calidad\",\n" +
+        "  \"description\": \"Sistema para gestionar procesos de control de calidad\"\n" +
         "}";
 
     /**
@@ -123,13 +123,13 @@ public class ExampleConstants {
         "[\n" +
         "  {\n" +
         "    \"idProject\": 1,\n" +
-        "    \"name\": \"Quality Management System\",\n" +
-        "    \"description\": \"System for managing quality control processes\"\n" +
+        "    \"name\": \"Sistema de Gestión de Calidad\",\n" +
+        "    \"description\": \"Sistema para gestionar procesos de control de calidad\"\n" +
         "  },\n" +
         "  {\n" +
         "    \"idProject\": 2,\n" +
-        "    \"name\": \"Backend Quality API\",\n" +
-        "    \"description\": \"RESTful API for quality management\"\n" +
+        "    \"name\": \"API Backend de Calidad\",\n" +
+        "    \"description\": \"API RESTful para la gestión de calidad\"\n" +
         "  }\n" +
         "]";
 
@@ -139,8 +139,8 @@ public class ExampleConstants {
     public static final String STATUS_GET_EXAMPLE = 
         "{\n" +
         "  \"idStatus\": 1,\n" +
-        "  \"name\": \"Active\",\n" +
-        "  \"description\": \"Currently active and in progress\"\n" +
+        "  \"name\": \"Activo\",\n" +
+        "  \"description\": \"Actualmente activo y en progreso\"\n" +
         "}";
 
     /**
@@ -148,8 +148,8 @@ public class ExampleConstants {
      */
     public static final String STATUS_POST_EXAMPLE = 
         "{\n" +
-        "  \"name\": \"Active\",\n" +
-        "  \"description\": \"Currently active and in progress\"\n" +
+        "  \"name\": \"Activo\",\n" +
+        "  \"description\": \"Actualmente activo y en progreso\"\n" +
         "}";
 
     /**
@@ -159,18 +159,18 @@ public class ExampleConstants {
         "[\n" +
         "  {\n" +
         "    \"idStatus\": 1,\n" +
-        "    \"name\": \"Active\",\n" +
-        "    \"description\": \"Currently active and in progress\"\n" +
+        "    \"name\": \"Activo\",\n" +
+        "    \"description\": \"Actualmente activo y en progreso\"\n" +
         "  },\n" +
         "  {\n" +
         "    \"idStatus\": 2,\n" +
-        "    \"name\": \"Completed\",\n" +
-        "    \"description\": \"Successfully completed\"\n" +
+        "    \"name\": \"Completado\",\n" +
+        "    \"description\": \"Completado exitosamente\"\n" +
         "  },\n" +
         "  {\n" +
         "    \"idStatus\": 3,\n" +
-        "    \"name\": \"Cancelled\",\n" +
-        "    \"description\": \"Cancelled or terminated\"\n" +
+        "    \"name\": \"Cancelado\",\n" +
+        "    \"description\": \"Cancelado o terminado\"\n" +
         "  }\n" +
         "]";
 
@@ -238,24 +238,24 @@ public class ExampleConstants {
      * Description for x-correlation-id header.
      */
     public static String getCorrelationIdDescription() {
-        return "Unique identifier for request correlation across multiple services. " +
-               "Must be a valid UUID v4 format with exactly " + HeaderConstants.UUID_LENGTH + " characters.";
+        return "Identificador único para la correlación de solicitudes entre múltiples servicios. " +
+               "Debe ser un UUID v4 válido con exactamente " + HeaderConstants.UUID_LENGTH + " caracteres.";
     }
 
     /**
      * Description for x-request-id header.
      */
     public static String getRequestIdDescription() {
-        return "Unique identifier for this specific request. " +
-               "Must be a valid UUID v4 format with exactly " + HeaderConstants.UUID_LENGTH + " characters.";
+        return "Identificador único para esta solicitud específica. " +
+               "Debe ser un UUID v4 válido con exactamente " + HeaderConstants.UUID_LENGTH + " caracteres.";
     }
 
     /**
      * Description for x-transaction-id header.
      */
     public static String getTransactionIdDescription() {
-        return "Unique identifier for the business transaction. " +
-               "Must be a valid UUID v4 format with exactly " + HeaderConstants.UUID_LENGTH + " characters.";
+        return "Identificador único para la transacción de negocio. " +
+               "Debe ser un UUID v4 válido con exactamente " + HeaderConstants.UUID_LENGTH + " caracteres.";
     }
 
     private ExampleConstants() {

@@ -29,7 +29,7 @@ import static org.springframework.http.HttpStatus.OK;
 @RestController
 @RequestMapping("/priorities")
 @RequiredArgsConstructor
-@Tag(name = "Priorities", description = "Priority management endpoints with comprehensive error handling")
+@Tag(name = "Prioridades", description = "Endpoints para la gestión de prioridades con manejo integral de errores")
 public class PriorityController {
     private final PriorityServiceImplement service;
     @Qualifier("defaultMapper")
@@ -39,19 +39,19 @@ public class PriorityController {
     @GetAllOperation(
             resource = "Priority",
             resourcePath = ExampleConstants.PRIORITIES_PATH,
-            summary = "Get all priorities",
-            description = "Retrieves a complete list of all priorities. Requires standard headers (x-correlation-id, x-request-id, x-transaction-id)."
+            summary = "Obtener todas las prioridades",
+            description = "Obtiene la lista completa de todas las prioridades registradas."
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Successfully retrieved list of priorities",
+            description = "Lista de prioridades obtenida exitosamente",
             content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(implementation = PriorityDTO.class),
                     examples = @ExampleObject(
                             name = "priorityList",
-                            summary = "List of priorities",
-                            description = "Example response showing multiple priority objects",
+                            summary = "Lista de prioridades",
+                            description = "Ejemplo de respuesta mostrando múltiples objetos de prioridad",
                             value = ExampleConstants.PRIORITY_LIST_EXAMPLE
                     )
             )
@@ -65,26 +65,26 @@ public class PriorityController {
     @GetByIdOperation(
             resource = "Priority",
             resourcePath = ExampleConstants.PRIORITIES_PATH,
-            summary = "Get priority by ID",
-            description = "Retrieves a specific priority by its unique identifier. Requires standard headers."
+            summary = "Obtener prioridad por ID",
+            description = "Obtiene una prioridad específica mediante su identificador único."
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Successfully retrieved priority",
+            description = "Prioridad obtenida exitosamente",
             content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(implementation = PriorityDTO.class),
                     examples = @ExampleObject(
                             name = "prioritySingle",
-                            summary = "Single priority object",
-                            description = "Example response for GET by ID operation",
+                            summary = "Objeto de prioridad único",
+                            description = "Ejemplo de respuesta para la operación GET por ID",
                             value = ExampleConstants.PRIORITY_GET_EXAMPLE
                     )
             )
     )
     public ResponseEntity<PriorityDTO> findById(
             @Parameter(
-                    description = "Unique identifier of the priority to retrieve",
+                    description = "Identificador único de la prioridad a obtener",
                     required = true,
                     example = "1"
             ) @PathVariable("id") Integer id) {
@@ -96,23 +96,23 @@ public class PriorityController {
     @PostOperation(
             resource = "Priority",
             resourcePath = ExampleConstants.PRIORITIES_PATH,
-            summary = "Create a new priority",
-            description = "Creates a new priority. The name must be unique. Returns 201 Created with Location header pointing to the new resource."
+            summary = "Crear una nueva prioridad",
+            description = "Crea una nueva prioridad. El nombre debe ser único. Retorna 201 Created con el header Location apuntando al nuevo recurso."
     )
     @ApiResponse(
             responseCode = "201",
-            description = "Priority created successfully. Location header contains URI of the new resource."
+            description = "Prioridad creada exitosamente. El header Location contiene la URI del nuevo recurso."
     )
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
-            description = "Priority data to create. ID field is auto-generated and should not be provided.",
+            description = "Datos de la prioridad a crear. El campo ID se genera automáticamente y no debe proporcionarse.",
             required = true,
             content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(implementation = PriorityDTO.class),
                     examples = @ExampleObject(
                             name = "createPriority",
-                            summary = "Create priority request",
-                            description = "Example request body for POST operation (without ID)",
+                            summary = "Solicitud de creación de prioridad",
+                            description = "Ejemplo de cuerpo de solicitud para la operación POST (sin ID)",
                             value = ExampleConstants.PRIORITY_POST_EXAMPLE
                     )
             )
@@ -128,40 +128,40 @@ public class PriorityController {
     @PutOperation(
             resource = "Priority",
             resourcePath = ExampleConstants.PRIORITIES_PATH,
-            summary = "Update an existing priority",
-            description = "Updates a priority by ID. The name must remain unique. Returns the updated priority object."
+            summary = "Actualizar una prioridad existente",
+            description = "Actualiza una prioridad por ID. El nombre debe permanecer único. Retorna el objeto de prioridad actualizado."
     )
     @ApiResponse(
             responseCode = "200",
-            description = "Priority updated successfully",
+            description = "Prioridad actualizada exitosamente",
             content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(implementation = PriorityDTO.class),
                     examples = @ExampleObject(
                             name = "updatedPriority",
-                            summary = "Updated priority object",
-                            description = "Example response after successful PUT operation",
+                            summary = "Objeto de prioridad actualizado",
+                            description = "Ejemplo de respuesta después de una operación PUT exitosa",
                             value = ExampleConstants.PRIORITY_GET_EXAMPLE
                     )
             )
     )
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
-            description = "Priority data to update. ID in the body will be ignored; path ID is used.",
+            description = "Datos de la prioridad a actualizar. El ID en el cuerpo será ignorado; se usa el ID de la ruta.",
             required = true,
             content = @Content(
                     mediaType = "application/json",
                     schema = @Schema(implementation = PriorityDTO.class),
                     examples = @ExampleObject(
                             name = "updatePriority",
-                            summary = "Update priority request",
-                            description = "Example request body for PUT operation (ID will be taken from path)",
+                            summary = "Solicitud de actualización de prioridad",
+                            description = "Ejemplo de cuerpo de solicitud para la operación PUT (el ID se tomará de la ruta)",
                             value = ExampleConstants.PRIORITY_POST_EXAMPLE
                     )
             )
     )
     public ResponseEntity<PriorityDTO> update(
             @Parameter(
-                    description = "Unique identifier of the priority to update",
+                    description = "Identificador único de la prioridad a actualizar",
                     required = true,
                     example = "1"
             ) @PathVariable("id") Integer id,
@@ -175,12 +175,12 @@ public class PriorityController {
     @DeleteOperation(
             resource = "Priority",
             resourcePath = ExampleConstants.PRIORITIES_PATH,
-            summary = "Delete a priority",
-            description = "Deletes a priority by ID. Returns 204 No Content on successful deletion. Requires standard headers."
+            summary = "Eliminar una prioridad",
+            description = "Elimina una prioridad por ID. Retorna 204 No Content tras una eliminación exitosa."
     )
     public ResponseEntity<Void> delete(
             @Parameter(
-                    description = "Unique identifier of the priority to delete",
+                    description = "Identificador único de la prioridad a eliminar",
                     required = true,
                     example = "1"
             ) @PathVariable("id") Integer id) {
