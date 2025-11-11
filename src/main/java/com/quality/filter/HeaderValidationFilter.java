@@ -48,6 +48,14 @@ public class HeaderValidationFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
 
+        String requestPath = request.getRequestURI();
+
+        // Skip header validation for Swagger/OpenAPI documentation paths
+        if (isSwaggerPath(requestPath)) {
+            chain.doFilter(req, res);
+            return;
+        }
+
         try {
             // Validate all required headers for every request
             for (String headerName : HeaderConstants.REQUIRED_HEADERS) {
@@ -63,6 +71,17 @@ public class HeaderValidationFilter implements Filter {
             // Handle header validation errors and return structured JSON response
             buildErrorResponse(ex, request, response);
         }
+    }
+
+    /**
+     * Check if the request path is for Swagger/OpenAPI documentation.
+     * These paths should not require custom headers.
+     */
+    private boolean isSwaggerPath(String path) {
+        return path.startsWith("/swagger-ui") ||
+               path.startsWith("/v3/api-docs") ||
+               path.startsWith("/swagger-resources") ||
+               path.startsWith("/webjars/");
     }
 
     /**
