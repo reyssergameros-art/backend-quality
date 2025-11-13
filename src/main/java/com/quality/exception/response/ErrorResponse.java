@@ -2,6 +2,7 @@ package com.quality.exception.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,17 +19,20 @@ import java.util.Map;
 @Setter
 @NoArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@Schema(description = "Estructura de respuesta de error")
 public class ErrorResponse {
     /**
      * The type code of the error (TYP-001, TYP-002, TYP-003).
      * Only used for validation errors (TYP-003).
      */
+    @Schema(description = "Código del tipo de error", example = "TYP-001")
     private String typeCode;
 
     /**
      * The type description of the error.
      * Only used for validation errors (TYP-003).
      */
+    @Schema(description = "Descripción del tipo de error", example = "header_error")
     private String typeDescription;
 
     /**
@@ -36,12 +40,14 @@ public class ErrorResponse {
      * Only used for validation errors (TYP-003).
      */
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(description = "Fecha y hora del error", example = "2025-11-13T10:30:00")
     private LocalDateTime timestamp;
 
     /**
      * List of detailed errors.
      * Can be ErrorDetail (headers), ErrorDetailResource (404), or List<ErrorDetailValidation> (validation).
      */
+    @Schema(description = "Detalle completo del error", implementation = ErrorDetail.class)
     private Object errors;
 
     /**

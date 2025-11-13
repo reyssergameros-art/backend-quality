@@ -40,7 +40,17 @@ public class PriorityController {
     @Operation(summary = "Listar todas las prioridades", description = "Obtiene la lista completa de prioridades disponibles")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_HeaderValidation")
+        @ApiResponse(
+            responseCode = "400", 
+            description = "Encabezados requeridos faltantes o inválidos",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
+                )
+            )
+        )
     })
     public ResponseEntity<List<PriorityDTO>> findAll() {
         List<PriorityDTO> list = service.findAll().stream().map(this::convertToDto).collect(Collectors.toList());
@@ -52,8 +62,28 @@ public class PriorityController {
     @Operation(summary = "Obtener prioridad por ID", description = "Recupera una prioridad específica mediante su identificador")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Prioridad encontrada exitosamente"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_HeaderValidation"),
-        @ApiResponse(responseCode = "404", ref = "#/components/responses/NotFound")
+        @ApiResponse(
+            responseCode = "400",
+            description = "Encabezados requeridos faltantes o inválidos",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
+                )
+            )
+        ),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Prioridad no encontrada",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.RESOURCE_NOT_FOUND_ERROR
+                )
+            )
+        )
     })
     public ResponseEntity<PriorityDTO> findById(
             @Parameter(description = "ID de la prioridad", required = true, example = "1")
@@ -67,9 +97,37 @@ public class PriorityController {
     @Operation(summary = "Crear nueva prioridad", description = "Crea una nueva prioridad. El nombre debe ser único.")
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Prioridad creada exitosamente. Header Location contiene la URI del nuevo recurso."),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_HeaderValidation"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_Validation"),
-        @ApiResponse(responseCode = "409", ref = "#/components/responses/Conflict")
+        @ApiResponse(
+            responseCode = "400",
+            description = "Encabezados faltantes o datos de validación incorrectos",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = {
+                    @io.swagger.v3.oas.annotations.media.ExampleObject(
+                        name = "headerError",
+                        summary = "Error de encabezado",
+                        value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
+                    ),
+                    @io.swagger.v3.oas.annotations.media.ExampleObject(
+                        name = "validationError",
+                        summary = "Error de validación",
+                        value = com.quality.config.SwaggerExamples.VALIDATION_ERROR
+                    )
+                }
+            )
+        ),
+        @ApiResponse(
+            responseCode = "409",
+            description = "Conflicto - Nombre duplicado",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.CONFLICT_ERROR
+                )
+            )
+        )
     })
     public ResponseEntity<Void> save(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Datos de la prioridad a crear (sin ID)", required = true)
@@ -85,10 +143,48 @@ public class PriorityController {
     @Operation(summary = "Actualizar prioridad", description = "Actualiza una prioridad existente. El nombre debe permanecer único.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Prioridad actualizada exitosamente"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_HeaderValidation"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_Validation"),
-        @ApiResponse(responseCode = "404", ref = "#/components/responses/NotFound"),
-        @ApiResponse(responseCode = "409", ref = "#/components/responses/Conflict")
+        @ApiResponse(
+            responseCode = "400",
+            description = "Encabezados faltantes o datos de validación incorrectos",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = {
+                    @io.swagger.v3.oas.annotations.media.ExampleObject(
+                        name = "headerError",
+                        summary = "Error de encabezado",
+                        value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
+                    ),
+                    @io.swagger.v3.oas.annotations.media.ExampleObject(
+                        name = "validationError",
+                        summary = "Error de validación",
+                        value = com.quality.config.SwaggerExamples.VALIDATION_ERROR
+                    )
+                }
+            )
+        ),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Prioridad no encontrada",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.RESOURCE_NOT_FOUND_ERROR
+                )
+            )
+        ),
+        @ApiResponse(
+            responseCode = "409",
+            description = "Conflicto - Nombre duplicado",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.CONFLICT_ERROR
+                )
+            )
+        )
     })
     public ResponseEntity<PriorityDTO> update(
             @Parameter(description = "ID de la prioridad", required = true, example = "1")
@@ -105,8 +201,28 @@ public class PriorityController {
     @Operation(summary = "Eliminar prioridad", description = "Elimina una prioridad por su ID")
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Prioridad eliminada exitosamente"),
-        @ApiResponse(responseCode = "400", ref = "#/components/responses/BadRequest_HeaderValidation"),
-        @ApiResponse(responseCode = "404", ref = "#/components/responses/NotFound")
+        @ApiResponse(
+            responseCode = "400",
+            description = "Encabezados requeridos faltantes o inválidos",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
+                )
+            )
+        ),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Prioridad no encontrada",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
+                examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
+                    value = com.quality.config.SwaggerExamples.RESOURCE_NOT_FOUND_ERROR
+                )
+            )
+        )
     })
     public ResponseEntity<Void> delete(
             @Parameter(description = "ID de la prioridad", required = true, example = "1")
@@ -123,3 +239,4 @@ public class PriorityController {
         return mapper.map(dto, Priority.class);
     }
 }
+
