@@ -49,61 +49,11 @@ public class OpenApiConfig {
     }
 
     /**
-     * Builds comprehensive API description including error code catalog.
-     * Provides detailed documentation for QA testing and error handling.
+     * Builds API description.
      */
     private String buildApiDescription() {
-        StringBuilder description = new StringBuilder();
-        
-        description.append("API RESTful para la gestión completa de prioridades mediante operaciones CRUD. ")
-                   .append("Incluye validación de encabezados personalizados, manejo estructurado de errores y enlaces HATEOAS.\n\n");
-        
-        description.append("---\n\n");
-        description.append("## 📋 Catálogo de Códigos de Error\n\n");
-        description.append("Esta API utiliza un sistema estructurado de códigos de error para facilitar el análisis y testing. ")
-                   .append("Cada error incluye un **código de tipo** (TYP-XXX) y un **código de subtipo** (XXX-XXX) para identificación precisa.\n\n");
-        
-        // Document all error types
-        ErrorCodeDocumentation.getAllErrorTypes().forEach((typeCode, errorInfo) -> {
-            description.append("### ").append(errorInfo.getCode()).append(" - ")
-                      .append(errorInfo.getName()).append("\n");
-            description.append("**HTTP Status:** ").append(errorInfo.getHttpStatus()).append("  \n");
-            description.append("**Descripción:** ").append(errorInfo.getDescription()).append("\n\n");
-            description.append("**Subcódigos:**\n\n");
-            
-            for (ErrorCodeDocumentation.ErrorSubtypeInfo subtype : errorInfo.getSubtypes()) {
-                description.append("- **").append(subtype.getCode()).append("** (`")
-                          .append(subtype.getName()).append("`): ")
-                          .append(subtype.getDescription()).append("  \n");
-                description.append("  *Ejemplo:* ").append(subtype.getExample()).append("\n\n");
-            }
-        });
-        
-        description.append("---\n\n");
-        description.append("### 🔍 Uso para QA\n\n");
-        description.append("Cada endpoint documenta los códigos de error específicos que puede retornar. ");
-        description.append("Revise la sección de respuestas de cada operación para ver los códigos aplicables y sus ejemplos.\n\n");
-        description.append("**Estructura de respuesta de error:**\n");
-        description.append("```json\n");
-        description.append("{\n");
-        description.append("  \"errors\": {\n");
-        description.append("    \"timestamp\": \"2025-11-13T10:30:00.000000000\",\n");
-        description.append("    \"status\": 400,\n");
-        description.append("    \"error\": \"Bad Request\",\n");
-        description.append("    \"message\": \"Descripción del error\",\n");
-        description.append("    \"typeCode\": \"TYP-XXX\",\n");
-        description.append("    \"type\": \"tipo_error\",\n");
-        description.append("    \"subtypeCode\": \"XXX-XXX\",\n");
-        description.append("    \"subtype\": \"subtipo_especifico\",\n");
-        description.append("    \"details\": { ... },\n");
-        description.append("    \"path\": \"/endpoint\",\n");
-        description.append("    \"documentationUrl\": \"url\",\n");
-        description.append("    \"_links\": { ... }\n");
-        description.append("  }\n");
-        description.append("}\n");
-        description.append("```\n");
-        
-        return description.toString();
+        return "API RESTful para la gestión completa de prioridades mediante operaciones CRUD. " +
+               "Incluye validación de encabezados personalizados, manejo estructurado de errores y enlaces HATEOAS.";
     }
 
     /**
