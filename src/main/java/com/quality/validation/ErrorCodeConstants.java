@@ -64,8 +64,8 @@ public class ErrorCodeConstants {
 
     // ========== Documentation URLs ==========
     
-    // Documentation base URL (Swagger/API Documentation)
-    public static final String DOCUMENTATION_BASE_URL = "http://localhost:8080/swagger-ui/index.html#/";
+    // Documentation base URL (API Documentation)
+    public static final String DOCUMENTATION_BASE_URL = "http://localhost:8080/api/docs#/";
 
     private ErrorCodeConstants() {
         // Private constructor to prevent instantiation

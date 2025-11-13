@@ -13,39 +13,21 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@Schema(description = "Objeto de transferencia de datos de prioridad")
+@Schema(description = "DTO de Prioridad")
 public class PriorityDTO {
     
-    @Schema(
-        description = "Identificador único de la prioridad",
-        example = "1",
-        accessMode = Schema.AccessMode.READ_ONLY,
-        nullable = true
-    )
+    @Schema(description = "Identificador único", example = "1", accessMode = Schema.AccessMode.READ_ONLY)
     private Integer idPriority;
 
     @NotNull(message = "Name is required")
     @NotEmpty(message = "Name cannot be empty")
     @Size(min = 3, max = 70, message = "Name must be between 3 and 70 characters")
-    @Schema(
-        description = "Nombre de la prioridad (único, requerido)",
-        example = "Alta",
-        required = true,
-        minLength = 3,
-        maxLength = 70,
-        pattern = "^[a-zA-Z0-9\\s]+$"
-    )
+    @Schema(description = "Nombre de la prioridad (único)", example = "Alta", required = true, minLength = 3, maxLength = 70)
     private String name;
 
     @NotNull(message = "Description is required")
     @NotEmpty(message = "Description cannot be empty")
     @Size(min = 3, max = 70, message = "Description must be between 3 and 70 characters")
-    @Schema(
-        description = "Descripción de la prioridad (requerido)",
-        example = "Tareas de alta prioridad que requieren atención inmediata",
-        required = true,
-        minLength = 3,
-        maxLength = 70
-    )
+    @Schema(description = "Descripción de la prioridad", example = "Tareas de alta prioridad", required = true, minLength = 3, maxLength = 70)
     private String description;
 }
