@@ -1,5 +1,6 @@
 package com.quality.controller;
 
+import com.quality.config.ErrorCodeDescriptions;
 import com.quality.config.OpenApiHeaders;
 import com.quality.dto.PriorityDTO;
 import com.quality.model.Priority;
@@ -37,12 +38,16 @@ public class PriorityController {
 
     @GetMapping
     @OpenApiHeaders
-    @Operation(summary = "Listar todas las prioridades", description = "Obtiene la lista completa de prioridades disponibles")
+    @Operation(
+        summary = "Listar todas las prioridades", 
+        description = "Obtiene la lista completa de prioridades disponibles. " +
+                     "Requiere encabezados de validación (x-correlation-id, x-client-id, x-user-id)."
+    )
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente"),
         @ApiResponse(
             responseCode = "400", 
-            description = "Encabezados requeridos faltantes o inválidos",
+            description = ErrorCodeDescriptions.GET_ALL_400,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -59,12 +64,16 @@ public class PriorityController {
 
     @GetMapping("/{id}")
     @OpenApiHeaders
-    @Operation(summary = "Obtener prioridad por ID", description = "Recupera una prioridad específica mediante su identificador")
+    @Operation(
+        summary = "Obtener prioridad por ID", 
+        description = "Recupera una prioridad específica mediante su identificador. " +
+                     "Requiere encabezados de validación y que el ID exista en la base de datos."
+    )
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Prioridad encontrada exitosamente"),
         @ApiResponse(
             responseCode = "400",
-            description = "Encabezados requeridos faltantes o inválidos",
+            description = ErrorCodeDescriptions.GET_BY_ID_400,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -75,7 +84,7 @@ public class PriorityController {
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "Prioridad no encontrada",
+            description = ErrorCodeDescriptions.GET_BY_ID_404,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -94,12 +103,15 @@ public class PriorityController {
 
     @PostMapping
     @OpenApiHeaders
-    @Operation(summary = "Crear nueva prioridad", description = "Crea una nueva prioridad. El nombre debe ser único.")
+    @Operation(
+        summary = "Crear nueva prioridad", 
+        description = "Crea una nueva prioridad. El nombre debe ser único y cumplir validaciones (3-70 caracteres)."
+    )
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Prioridad creada exitosamente. Header Location contiene la URI del nuevo recurso."),
         @ApiResponse(
             responseCode = "400",
-            description = "Encabezados faltantes o datos de validación incorrectos",
+            description = ErrorCodeDescriptions.POST_400,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -119,7 +131,7 @@ public class PriorityController {
         ),
         @ApiResponse(
             responseCode = "409",
-            description = "Conflicto - Nombre duplicado",
+            description = ErrorCodeDescriptions.POST_409,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -140,12 +152,15 @@ public class PriorityController {
 
     @PutMapping("/{id}")
     @OpenApiHeaders
-    @Operation(summary = "Actualizar prioridad", description = "Actualiza una prioridad existente. El nombre debe permanecer único.")
+    @Operation(
+        summary = "Actualizar prioridad", 
+        description = "Actualiza una prioridad existente. El ID debe existir y el nombre debe permanecer único."
+    )
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Prioridad actualizada exitosamente"),
         @ApiResponse(
             responseCode = "400",
-            description = "Encabezados faltantes o datos de validación incorrectos",
+            description = ErrorCodeDescriptions.PUT_400,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -165,7 +180,7 @@ public class PriorityController {
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "Prioridad no encontrada",
+            description = ErrorCodeDescriptions.PUT_404,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -176,7 +191,7 @@ public class PriorityController {
         ),
         @ApiResponse(
             responseCode = "409",
-            description = "Conflicto - Nombre duplicado",
+            description = ErrorCodeDescriptions.PUT_409,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -198,12 +213,15 @@ public class PriorityController {
 
     @DeleteMapping("/{id}")
     @OpenApiHeaders
-    @Operation(summary = "Eliminar prioridad", description = "Elimina una prioridad por su ID")
+    @Operation(
+        summary = "Eliminar prioridad", 
+        description = "Elimina una prioridad por su ID. Requiere que el ID exista en la base de datos."
+    )
     @ApiResponses({
         @ApiResponse(responseCode = "204", description = "Prioridad eliminada exitosamente"),
         @ApiResponse(
             responseCode = "400",
-            description = "Encabezados requeridos faltantes o inválidos",
+            description = ErrorCodeDescriptions.DELETE_400,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
@@ -214,7 +232,7 @@ public class PriorityController {
         ),
         @ApiResponse(
             responseCode = "404",
-            description = "Prioridad no encontrada",
+            description = ErrorCodeDescriptions.DELETE_404,
             content = @Content(
                 mediaType = "application/json",
                 schema = @Schema(ref = "#/components/schemas/ErrorResponse"),
