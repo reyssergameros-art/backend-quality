@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "Backend Quality - Banking API",
+    "description": "Banking API for managing accounts, currencies, account types, and bank accounts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Currencies",
+      "item": [
+        {
+          "name": "Create PEN Currency",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PEN\",\n  \"name\": \"Peruvian Soles\",\n  \"symbol\": \"S/.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/currencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["currencies"]
+            }
+          }
+        },
+        {
+          "name": "Create USD Currency",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"USD\",\n  \"name\": \"United States Dollar\",\n  \"symbol\": \"$\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/currencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["currencies"]
+            }
+          }
+        },
+        {
+          "name": "Create EUR Currency",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"EUR\",\n  \"name\": \"Euro\",\n  \"symbol\": \"€\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/currencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["currencies"]
+            }
+          }
+        },
+        {
+          "name": "Get All Currencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/currencies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["currencies"]
+            }
+          }
+        },
+        {
+          "name": "Get Currency by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/currencies/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["currencies", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account Types",
+      "item": [
+        {
+          "name": "Create Savings Account Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Savings\",\n  \"description\": \"Standard savings account for personal use\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/account-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["account-types"]
+            }
+          }
+        },
+        {
+          "name": "Create Current Account Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Current\",\n  \"description\": \"Current account for daily transactions\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/account-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["account-types"]
+            }
+          }
+        },
+        {
+          "name": "Create CTS Account Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CTS\",\n  \"description\": \"Severance compensation account in Peru\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/account-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["account-types"]
+            }
+          }
+        },
+        {
+          "name": "Get All Account Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/account-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["account-types"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documentNumber\": \"12345678\",\n  \"firstName\": \"Juan\",\n  \"lastName\": \"García\",\n  \"secondLastName\": \"López\",\n  \"email\": \"juan.garcia@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/accounts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/accounts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Account by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/accounts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["accounts", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bank Accounts",
+      "item": [
+        {
+          "name": "Create Bank Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": {\n    \"idAccount\": 1\n  },\n  \"accountType\": {\n    \"idAccountType\": 1\n  },\n  \"currency\": {\n    \"idCurrency\": 1\n  },\n  \"balance\": 1000.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/bank-accounts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get All Bank Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-accounts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Bank Account by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-accounts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-accounts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Bank Accounts by Account ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/bank-accounts/account/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["bank-accounts", "account", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

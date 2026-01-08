@@ -1,42 +1,42 @@
 package com.quality.service.implement;
 
 import com.quality.exception.validation.DuplicateFieldException;
-import com.quality.model.Priority;
+import com.quality.model.AccountType;
 import com.quality.repository.IGenericRepository;
-import com.quality.repository.IPriorityRepository;
-import com.quality.service.IPriorityService;
+import com.quality.repository.IAccountTypeRepository;
+import com.quality.service.IAccountTypeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class PriorityServiceImplement extends OperationsImplement<Priority, Integer> implements IPriorityService {
-    private final IPriorityRepository repository;
+public class AccountTypeServiceImplement extends OperationsImplement<AccountType, Integer> implements IAccountTypeService {
+    private final IAccountTypeRepository repository;
 
     @Override
-    protected IGenericRepository<Priority, Integer> getRepo() {
+    protected IGenericRepository<AccountType, Integer> getRepo() {
         return repository;
     }
 
     @Override
     protected String getResourceType() {
-        return "Priority";
+        return "AccountType";
     }
 
     @Override
-    public Priority save(Priority priority) {
-        checkDuplicateName(priority.getName(), null);
-        return super.save(priority);
+    public AccountType save(AccountType accountType) {
+        checkDuplicateName(accountType.getName(), null);
+        return super.save(accountType);
     }
 
     @Override
-    public Priority update(Priority priority, Integer id) {
-        checkDuplicateName(priority.getName(), id);
-        return super.update(priority, id);
+    public AccountType update(AccountType accountType, Integer id) {
+        checkDuplicateName(accountType.getName(), id);
+        return super.update(accountType, id);
     }
 
     /**
-     * Check if a Priority with the given name already exists.
+     * Check if an AccountType with the given name already exists.
      * 
      * @param name the name to check
      * @param excludeId the ID to exclude from the check (null for save, id for update)
@@ -45,7 +45,7 @@ public class PriorityServiceImplement extends OperationsImplement<Priority, Inte
     private void checkDuplicateName(String name, Integer excludeId) {
         boolean exists = (excludeId == null)
                 ? repository.existsByName(name)
-                : repository.existsByNameAndIdPriorityNot(name, excludeId);
+                : repository.existsByNameAndIdAccountTypeNot(name, excludeId);
 
         if (exists) {
             throw new DuplicateFieldException("name", name);

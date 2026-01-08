@@ -11,13 +11,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Entity
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Priority {
+public class Currency {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
-    private Integer idPriority;
-    @Column(nullable = false, length = 70)
+    private Integer idCurrency;
+    
+    @Column(nullable = false, length = 3, unique = true)
+    private String code;
+    
+    @Column(nullable = false, length = 100, unique = true)
     private String name;
-    @Column(nullable = false, length = 70)
-    private String description;
+    
+    @Column(nullable = false, length = 5)
+    private String symbol;
 }

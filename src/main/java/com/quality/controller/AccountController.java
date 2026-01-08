@@ -2,9 +2,9 @@ package com.quality.controller;
 
 import com.quality.config.ErrorCodeDescriptions;
 import com.quality.config.OpenApiHeaders;
-import com.quality.dto.PriorityDTO;
-import com.quality.model.Priority;
-import com.quality.service.implement.PriorityServiceImplement;
+import com.quality.dto.AccountDTO;
+import com.quality.model.Account;
+import com.quality.service.implement.AccountServiceImplement;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -28,23 +28,23 @@ import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.HttpStatus.OK;
 
 @RestController
-@RequestMapping("/priorities")
+@RequestMapping("/accounts")
 @RequiredArgsConstructor
-@Tag(name = "Prioridades", description = "Operaciones CRUD para la gestión de prioridades")
-public class PriorityController {
-    private final PriorityServiceImplement service;
+@Tag(name = "Accounts", description = "CRUD operations for account management")
+public class AccountController {
+    private final AccountServiceImplement service;
     @Qualifier("defaultMapper")
     private final ModelMapper mapper;
 
     @GetMapping
     @OpenApiHeaders
     @Operation(
-        summary = "Listar todas las prioridades", 
-        description = "Obtiene la lista completa de prioridades disponibles. " +
-                     "Requiere encabezados de validación (x-correlation-id, x-client-id, x-user-id)."
+        summary = "List all accounts", 
+        description = "Retrieves a complete list of available accounts. " +
+                     "Requires validation headers (x-correlation-id, x-client-id, x-user-id)."
     )
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Lista obtenida exitosamente"),
+        @ApiResponse(responseCode = "200", description = "List retrieved successfully"),
         @ApiResponse(
             responseCode = "400", 
             description = ErrorCodeDescriptions.GET_ALL_400,
@@ -57,20 +57,20 @@ public class PriorityController {
             )
         )
     })
-    public ResponseEntity<List<PriorityDTO>> findAll() {
-        List<PriorityDTO> list = service.findAll().stream().map(this::convertToDto).collect(Collectors.toList());
+    public ResponseEntity<List<AccountDTO>> findAll() {
+        List<AccountDTO> list = service.findAll().stream().map(this::convertToDto).collect(Collectors.toList());
         return new ResponseEntity<>(list, OK);
     }
 
     @GetMapping("/{id}")
     @OpenApiHeaders
     @Operation(
-        summary = "Obtener prioridad por ID", 
-        description = "Recupera una prioridad específica mediante su identificador. " +
-                     "Requiere encabezados de validación y que el ID exista en la base de datos."
+        summary = "Get account by ID", 
+        description = "Retrieves a specific account using its identifier. " +
+                     "Requires validation headers and the ID must exist in the database."
     )
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Prioridad encontrada exitosamente"),
+        @ApiResponse(responseCode = "200", description = "Account found successfully"),
         @ApiResponse(
             responseCode = "400",
             description = ErrorCodeDescriptions.GET_BY_ID_400,
@@ -94,21 +94,21 @@ public class PriorityController {
             )
         )
     })
-    public ResponseEntity<PriorityDTO> findById(
-            @Parameter(description = "ID de la prioridad", required = true, example = "1")
+    public ResponseEntity<AccountDTO> findById(
+            @Parameter(description = "Account ID", required = true, example = "1")
             @PathVariable("id") Integer id) {
-        Priority obj = service.findById(id);
+        Account obj = service.findById(id);
         return new ResponseEntity<>(this.convertToDto(obj), OK);
     }
 
     @PostMapping
     @OpenApiHeaders
     @Operation(
-        summary = "Crear nueva prioridad", 
-        description = "Crea una nueva prioridad. El nombre debe ser único y cumplir validaciones (3-70 caracteres)."
+        summary = "Create new account", 
+        description = "Creates a new account. Document number and email must be unique and meet validation requirements."
     )
     @ApiResponses({
-        @ApiResponse(responseCode = "201", description = "Prioridad creada exitosamente. Header Location contiene la URI del nuevo recurso."),
+        @ApiResponse(responseCode = "201", description = "Account created successfully. Location header contains the URI of the new resource."),
         @ApiResponse(
             responseCode = "400",
             description = ErrorCodeDescriptions.POST_400,
@@ -118,12 +118,12 @@ public class PriorityController {
                 examples = {
                     @io.swagger.v3.oas.annotations.media.ExampleObject(
                         name = "headerError",
-                        summary = "Error de encabezado",
+                        summary = "Header error",
                         value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
                     ),
                     @io.swagger.v3.oas.annotations.media.ExampleObject(
                         name = "validationError",
-                        summary = "Error de validación",
+                        summary = "Validation error",
                         value = com.quality.config.SwaggerExamples.VALIDATION_ERROR
                     )
                 }
@@ -142,22 +142,22 @@ public class PriorityController {
         )
     })
     public ResponseEntity<Void> save(
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Datos de la prioridad a crear (sin ID)", required = true)
-            @Valid @RequestBody PriorityDTO dto) {
-        Priority obj = service.save(convertToEntity(dto));
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Account data to create (without ID)", required = true)
+            @Valid @RequestBody AccountDTO dto) {
+        Account obj = service.save(convertToEntity(dto));
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
-                .buildAndExpand(obj.getIdPriority()).toUri();
+                .buildAndExpand(obj.getIdAccount()).toUri();
         return ResponseEntity.created(location).build();
     }
 
     @PutMapping("/{id}")
     @OpenApiHeaders
     @Operation(
-        summary = "Actualizar prioridad", 
-        description = "Actualiza una prioridad existente. El ID debe existir y el nombre debe permanecer único."
+        summary = "Update account", 
+        description = "Updates an existing account. The ID must exist and document number/email must remain unique."
     )
     @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Prioridad actualizada exitosamente"),
+        @ApiResponse(responseCode = "200", description = "Account updated successfully"),
         @ApiResponse(
             responseCode = "400",
             description = ErrorCodeDescriptions.PUT_400,
@@ -167,12 +167,12 @@ public class PriorityController {
                 examples = {
                     @io.swagger.v3.oas.annotations.media.ExampleObject(
                         name = "headerError",
-                        summary = "Error de encabezado",
+                        summary = "Header error",
                         value = com.quality.config.SwaggerExamples.HEADER_VALIDATION_ERROR
                     ),
                     @io.swagger.v3.oas.annotations.media.ExampleObject(
                         name = "validationError",
-                        summary = "Error de validación",
+                        summary = "Validation error",
                         value = com.quality.config.SwaggerExamples.VALIDATION_ERROR
                     )
                 }
@@ -201,24 +201,24 @@ public class PriorityController {
             )
         )
     })
-    public ResponseEntity<PriorityDTO> update(
-            @Parameter(description = "ID de la prioridad", required = true, example = "1")
+    public ResponseEntity<AccountDTO> update(
+            @Parameter(description = "Account ID", required = true, example = "1")
             @PathVariable("id") Integer id,
-            @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Datos actualizados de la prioridad", required = true)
-            @Valid @RequestBody PriorityDTO dto) {
-        dto.setIdPriority(id);
-        Priority obj = service.update(convertToEntity(dto), id);
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Updated account data", required = true)
+            @Valid @RequestBody AccountDTO dto) {
+        dto.setIdAccount(id);
+        Account obj = service.update(convertToEntity(dto), id);
         return new ResponseEntity<>(convertToDto(obj), OK);
     }
 
     @DeleteMapping("/{id}")
     @OpenApiHeaders
     @Operation(
-        summary = "Eliminar prioridad", 
-        description = "Elimina una prioridad por su ID. Requiere que el ID exista en la base de datos."
+        summary = "Delete account", 
+        description = "Deletes an account by its ID. Requires that the ID exists in the database."
     )
     @ApiResponses({
-        @ApiResponse(responseCode = "204", description = "Prioridad eliminada exitosamente"),
+        @ApiResponse(responseCode = "204", description = "Account deleted successfully"),
         @ApiResponse(
             responseCode = "400",
             description = ErrorCodeDescriptions.DELETE_400,
@@ -243,18 +243,18 @@ public class PriorityController {
         )
     })
     public ResponseEntity<Void> delete(
-            @Parameter(description = "ID de la prioridad", required = true, example = "1")
+            @Parameter(description = "Account ID", required = true, example = "1")
             @PathVariable("id") Integer id) {
         service.delete(id);
         return new ResponseEntity<>(NO_CONTENT);
     }
 
-    private PriorityDTO convertToDto(Priority obj) {
-        return mapper.map(obj, PriorityDTO.class);
+    private AccountDTO convertToDto(Account obj) {
+        return mapper.map(obj, AccountDTO.class);
     }
 
-    private Priority convertToEntity(PriorityDTO dto) {
-        return mapper.map(dto, Priority.class);
+    private Account convertToEntity(AccountDTO dto) {
+        return mapper.map(dto, Account.class);
     }
 }
 
